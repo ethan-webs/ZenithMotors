@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zenith Motors - The Pinnacle of Electric Performance</title>
+    <link rel="icon" type="image/svg+xml" href="svg/favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-6">
+                    <span class="top-bar-text">First Deliveries Q4 2025</span>
+                </div>
+                <div class="col-6 text-end">
+                    <a href="#" class="top-bar-link">Reservation Holder Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <img src="svg/logo.svg" alt="Zenith Motors" class="logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#model-z">Model Z</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#performance">Performance</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#gallery">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#reserve">Reserve</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="model-z">
+        <div class="hero-video">
+            <video autoplay muted loop playsinline>
+                <source src="hero-video.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h1 class="hero-title">The Pinnacle of Electric Performance</h1>
+                        <p class="hero-subtitle">Experience the future of automotive excellence with Model Z</p>
+                        <button class="btn btn-primary btn-lg cta-button" onclick="scrollToConfigurator()">
+                            Configure Yours
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Configurator -->
+    <section class="configurator-section" id="configurator">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="car-viewer">
+                        <div class="car-container">
+                            <img id="car-image" src="svg/car-default.svg" alt="Zenith Model Z" class="car-image">
+                            <div class="car-rotation-controls">
+                                <button class="rotation-btn" onclick="rotateCar(-10)"><i class="fas fa-chevron-left"></i></button>
+                                <button class="rotation-btn" onclick="rotateCar(10)"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="configurator-panel">
+                        <h2>Configure Your Model Z</h2>
+                        
+                        <!-- Color Selection -->
+                        <div class="config-option">
+                            <h4>Exterior Color</h4>
+                            <div class="color-options">
+                                <button class="color-btn active" data-color="midnight-black" onclick="changeColor('midnight-black')">
+                                    <span class="color-swatch" style="background: #000000;"></span>
+                                    Midnight Black
+                                </button>
+                                <button class="color-btn" data-color="arctic-white" onclick="changeColor('arctic-white')">
+                                    <span class="color-swatch" style="background: #FFFFFF;"></span>
+                                    Arctic White
+                                </button>
+                                <button class="color-btn" data-color="electric-blue" onclick="changeColor('electric-blue')">
+                                    <span class="color-swatch" style="background: #007BFF;"></span>
+                                    Electric Blue
+                                </button>
+                                <button class="color-btn" data-color="carbon-gray" onclick="changeColor('carbon-gray')">
+                                    <span class="color-swatch" style="background: #333333;"></span>
+                                    Carbon Gray
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Wheel Selection -->
+                        <div class="config-option">
+                            <h4>Wheels</h4>
+                            <div class="wheel-options">
+                                <button class="wheel-btn active" data-wheel="standard" onclick="changeWheels('standard')">
+                                    <img src="svg/wheels-standard.svg" alt="Standard Wheels">
+                                    Standard
+                                </button>
+                                <button class="wheel-btn" data-wheel="sport" onclick="changeWheels('sport')">
+                                    <img src="svg/wheels-sport.svg" alt="Sport Wheels">
+                                    Sport
+                                </button>
+                                <button class="wheel-btn" data-wheel="performance" onclick="changeWheels('performance')">
+                                    <img src="svg/wheels-performance.svg" alt="Performance Wheels">
+                                    Performance
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Interior Selection -->
+                        <div class="config-option">
+                            <h4>Interior</h4>
+                            <div class="interior-options">
+                                <button class="interior-btn active" data-interior="leather-black" onclick="changeInterior('leather-black')">
+                                    <span class="interior-preview" style="background: #1a1a1a;"></span>
+                                    Black Leather
+                                </button>
+                                <button class="interior-btn" data-interior="leather-white" onclick="changeInterior('leather-white')">
+                                    <span class="interior-preview" style="background: #f5f5f5;"></span>
+                                    White Leather
+                                </button>
+                                <button class="interior-btn" data-interior="carbon-fiber" onclick="changeInterior('carbon-fiber')">
+                                    <span class="interior-preview" style="background: #2d2d2d;"></span>
+                                    Carbon Fiber
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="configurator-summary">
+                            <h4>Your Configuration</h4>
+                            <div class="summary-item">
+                                <span>Exterior:</span>
+                                <span id="selected-color">Midnight Black</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Wheels:</span>
+                                <span id="selected-wheels">Standard</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Interior:</span>
+                                <span id="selected-interior">Black Leather</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Stats -->
+    <section class="performance-section" id="performance">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2 class="section-title">Performance Specifications</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="stat-number" data-target="2.1">0</div>
+                        <div class="stat-label">0-60 mph (seconds)</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <div class="stat-number" data-target="450">0</div>
+                        <div class="stat-label">Range (miles)</div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="stat-number" data-target="1200">0</div>
+                        <div class="stat-label">Horsepower</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Highlights -->
+    <section class="features-section" id="gallery">
+        <div class="container-fluid">
+            <div class="feature-item" data-parallax="0.5">
+                <div class="feature-image">
+                    <img src="feature-aerodynamic.jpg" alt="Aerodynamic Design">
+                </div>
+                <div class="feature-content">
+                    <h3>Aerodynamic Design</h3>
+                    <p>Engineered for maximum efficiency with wind-tunnel tested aerodynamics that reduce drag by 40% compared to conventional vehicles.</p>
+                </div>
+            </div>
+            
+            <div class="feature-item" data-parallax="0.3">
+                <div class="feature-image">
+                    <img src="feature-interior.jpg" alt="Sustainably Sourced Interior">
+                </div>
+                <div class="feature-content">
+                    <h3>Sustainably Sourced Interior</h3>
+                    <p>Premium materials sourced from sustainable suppliers, featuring vegan leather and recycled aluminum trim throughout the cabin.</p>
+                </div>
+            </div>
+            
+            <div class="feature-item" data-parallax="0.7">
+                <div class="feature-image">
+                    <img src="feature-autonomous.jpg" alt="Autonomous Driving">
+                </div>
+                <div class="feature-content">
+                    <h3>Autonomous Driving</h3>
+                    <p>Level 4 autonomous driving capability with advanced AI systems that learn and adapt to your driving preferences and local conditions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <h2 class="section-title">Industry Recognition</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Zenith Motors has redefined what's possible in electric vehicle performance. The Model Z represents a quantum leap forward."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <h5>Sarah Chen</h5>
+                            <span>Automotive Journalist, TechDrive</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"The attention to detail and sustainable materials make this more than just a car - it's a statement of luxury and responsibility."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <h5>Marcus Rodriguez</h5>
+                            <span>Editor, Luxury Auto Review</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"This is the future of automotive engineering. Zenith has created something truly extraordinary."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <h5>Dr. Emily Watson</h5>
+                            <span>Chief Technology Officer, Future Mobility Institute</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation CTA -->
+    <section class="reservation-section" id="reserve">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Reserve Your Model Z</h2>
+                    <p class="reservation-subtitle">Join the exclusive group of early adopters. Fully refundable reservation with priority delivery.</p>
+                    <div class="reservation-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" placeholder="Full Name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="email" class="form-control" placeholder="Email Address" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="tel" class="form-control" placeholder="Phone Number" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <select class="form-control" required>
+                                    <option value="">Select Delivery Region</option>
+                                    <option value="north-america">North America</option>
+                                    <option value="europe">Europe</option>
+                                    <option value="asia-pacific">Asia Pacific</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-lg reservation-btn">
+                            Reserve Now - $2,500
+                        </button>
+                        <p class="reservation-note">Fully refundable • No commitment • Priority delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 mb-4">
+                    <img src="svg/logo.svg" alt="Zenith Motors" class="footer-logo">
+                    <p class="footer-description">The pinnacle of electric performance and sustainable luxury.</p>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Investor Relations</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press Kit</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Customer Service</a></li>
+                        <li><a href="#">Warranty</a></li>
+                        <li><a href="#">Service Centers</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Connect</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>&copy; 2025 Zenith Motors. Developed by <a href="https://rivertheme.com/" target="_blank" rel="noopener noreferrer" class="copyright-link">RiverTheme</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
